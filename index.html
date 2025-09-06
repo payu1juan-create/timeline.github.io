@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de las Pruebas de Inteligencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .timeline-container {
+            padding: 40px;
+            position: relative;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #3498db, #9b59b6, #e74c3c);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .event {
+            position: relative;
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .event-content {
+            width: 45%;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .event-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        
+        .event:nth-child(even) .event-content {
+            border-left: none;
+            border-right: 5px solid;
+        }
+        
+        .galton { border-left-color: #3498db; }
+        .binet { border-left-color: #2ecc71; }
+        .stanford { border-left-color: #f39c12; }
+        .wechsler { border-left-color: #9b59b6; }
+        .modern { border-left-color: #e74c3c; }
+        
+        .event:nth-child(even) .galton { border-right-color: #3498db; }
+        .event:nth-child(even) .binet { border-right-color: #2ecc71; }
+        .event:nth-child(even) .stanford { border-right-color: #f39c12; }
+        .event:nth-child(even) .wechsler { border-right-color: #9b59b6; }
+        .event:nth-child(even) .modern { border-right-color: #e74c3c; }
+        
+        .event-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid;
+            z-index: 10;
+        }
+        
+        .galton .event-date { border-color: #3498db; color: #3498db; }
+        .binet .event-date { border-color: #2ecc71; color: #2ecc71; }
+        .stanford .event-date { border-color: #f39c12; color: #f39c12; }
+        .wechsler .event-date { border-color: #9b59b6; color: #9b59b6; }
+        .modern .event-date { border-color: #e74c3c; color: #e74c3c; }
+        
+        .event-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .event-description {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .event-importance {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #7f8c8d;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #bdc3c7;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .legend h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .legend-galton { background-color: #3498db; }
+        .legend-binet { background-color: #2ecc71; }
+        .legend-stanford { background-color: #f39c12; }
+        .legend-wechsler { background-color: #9b59b6; }
+        .legend-modern { background-color: #e74c3c; }
+        
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .event {
+                flex-direction: column !important;
+                margin-left: 50px;
+            }
+            
+            .event-content {
+                width: 100%;
+                margin-left: 20px;
+            }
+            
+            .event-date {
+                left: 30px;
+                transform: translateX(-50%);
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .timeline-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Historia de las Pruebas de Inteligencia</h1>
+            <p>Evolución de la medición psicométrica desde el siglo XIX hasta la actualidad</p>
+        </div>
+        
+        <div class="timeline-container">
+            <div class="timeline">
+                <div class="event galton">
+                    <div class="event-date">1884</div>
+                    <div class="event-content">
+                        <div class="icon">🔬</div>
+                        <div class="event-title">Laboratorio Antropométrico de Galton</div>
+                        <div class="event-description">
+                            Sir Francis Galton establece el primer laboratorio antropométrico en Londres, midiendo capacidades sensoriales (visión, audición, tiempo de reacción) para estimar la inteligencia.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Fundación de la psicometría y la estadística psicológica. Introduce conceptos como test mentales, escalas de rango y distribución normal en datos psicológicos.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event binet">
+                    <div class="event-date">1905</div>
+                    <div class="event-content">
+                        <div class="icon">📚</div>
+                        <div class="event-title">Escala Binet-Simon</div>
+                        <div class="event-description">
+                            Alfred Binet y Théodore Simon publican la primera Escala de Inteligencia formal, con 30 ejercicios para niños de 3 a 12 años, combinando tareas sensoriomotrices y cognitivas.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Primer test formal de inteligencia. Introduce el concepto de "edad mental" y sirve para identificar alumnos con necesidades especiales en Francia.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event binet">
+                    <div class="event-date">1908-1911</div>
+                    <div class="event-content">
+                        <div class="icon">📊</div>
+                        <div class="event-title">Revisiones de Binet-Simon</div>
+                        <div class="event-description">
+                            Se publican versiones revisadas en 1908 y 1911, introduciendo la idea de edad mental basada en percentiles normativos y corrigiendo problemas de baremación.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Establecimiento de métodos uniformes de puntaje y refinamiento del concepto de edad mental.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event stanford">
+                    <div class="event-date">1916</div>
+                    <div class="event-content">
+                        <div class="icon">🎓</div>
+                        <div class="event-title">Stanford-Binet y el CI</div>
+                        <div class="event-description">
+                            Lewis M. Terman publica "The Measurement of Intelligence", adaptando la prueba Binet-Simon e introduciendo formalmente el Coeficiente Intelectual (CI = edad mental/edad cronológica × 100).
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Normalización del CI con media de 100. Desplaza otras pruebas en EE.UU. pero lamentablemente se usa también en políticas eugenésicas.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event stanford">
+                    <div class="event-date">1917-1918</div>
+                    <div class="event-content">
+                        <div class="icon">⚔️</div>
+                        <div class="event-title">Pruebas Army Alpha y Beta</div>
+                        <div class="event-description">
+                            Durante la Primera Guerra Mundial, se desarrollan pruebas grupales masivas para reclutas del ejército estadounidense, extendiendo el uso de tests a poblaciones amplias.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Primera aplicación masiva de tests de inteligencia, aunque con fuertes sesgos culturales.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event wechsler">
+                    <div class="event-date">1939</div>
+                    <div class="event-content">
+                        <div class="icon">🧠</div>
+                        <div class="event-title">Escala Wechsler-Bellevue</div>
+                        <div class="event-description">
+                            David Wechsler desarrolla la primera escala para adultos, estructurada en subpruebas verbales y no verbales, definiendo la inteligencia como "capacidad global de actuar con propósito".
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Innovación en la medición adulta con estructura de índices separados que perdura hasta hoy.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event wechsler">
+                    <div class="event-date">1949-1955</div>
+                    <div class="event-content">
+                        <div class="icon">👶</div>
+                        <div class="event-title">WISC y WAIS</div>
+                        <div class="event-description">
+                            Publicación de la Escala de Inteligencia para Niños de Wechsler (WISC) en 1949 y la WAIS (Wechsler Adult Intelligence Scale) en 1955.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Establece el modelo Wechsler como estándar en evaluación de inteligencia infantil y adulta.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event modern">
+                    <div class="event-date">1970s-2000s</div>
+                    <div class="event-content">
+                        <div class="icon">🔄</div>
+                        <div class="event-title">Evolución y Críticas</div>
+                        <div class="event-description">
+                            Sucesivas revisiones: WISC-R (1974), WISC-III (1991), WISC-IV (2003), WISC-V (2014); WAIS-R (1981), WAIS-III (1997), WAIS-IV (2008). Surgen críticas sobre sesgos culturales.
+                        </div>
+                        <div class="event-importance">
+                            <strong>Importancia:</strong> Refinamiento continuo de las pruebas y mayor conciencia sobre equidad cultural y consideraciones éticas en la evaluación.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <h3>🏷️ Leyenda de Períodos</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color legend-galton"></div>
+                        <span><strong>Era Galton (1884):</strong> Fundación de la psicometría</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-binet"></div>
+                        <span><strong>Era Binet-Simon (1905-1911):</strong> Primeros tests formales</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-stanford"></div>
+                        <span><strong>Era Stanford-Binet (1916-1918):</strong> Introducción del CI</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-wechsler"></div>
+                        <span><strong>Era Wechsler (1939-1955):</strong> Escalas modernas</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-modern"></div>
+                        <span><strong>Era Moderna (1970s-2000s):</strong> Refinamiento y críticas éticas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
